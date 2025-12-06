@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>VideoPlayer</title>
+    <link rel="stylesheet" href="css/plyr.css" type="text/css" />
+    <link rel="stylesheet" href="css/plyrcustom.css" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="player-wrapper">
+        <div id="video-container">
+            <div class="player-header">
+                <div class="animedes">
+                    <a href="#" id="back-button" aria-label="Geri dön">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
+                            class="bi bi-arrow-left" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8" />
+                        </svg>
+                    </a>
+                    <img src="webimg/sololevelingposter.jpg" alt="Anime Posteri" />
+                    <div class="video-info">
+                        <div class="anime-title"> Shingeki no Kyojin
+                        </div>
+                        <div class="subs">
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                Fansub: Kirigana Fairies
+                            </button>
+                        </div>
+                        <div class="text">
+                            S999 B999 &#8226; Aizen Sosuke tarafından eklendi.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal" style="backdrop-filter: blur(3px); z-index: 99999;" id="exampleModal" tabindex="-1"
+                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div style="background-color: #151515;" class="modal-content">
+                            <div style="width: 100%;" class="modal-body">
+                                <div style="height: 25px; width: 100%;" class="d-flex justify-content-between">
+                                    <div
+                                        style="line-height: 0; color: #ffffff; font-weight: 500; font-size: 1.1rem; font-style: normal;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16">
+                                            <path
+                                                d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                            <path
+                                                d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+                                        </svg> Fansub Bilgileri
+                                    </div>
+                                    <div>
+                                        <button style="filter: invert(100%);" type="button" class="btn-close"
+                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                </div>
+                                <div style="width: 100%;">
+                                    <div class="animeler overflow-auto">
+                                        <div class="name">
+                                            <div class="title">
+                                                Fansub
+                                            </div>
+                                            <div class="des">
+                                                Kirigana Fairies
+                                            </div>
+                                        </div>
+                                        <div class="translate">
+                                            <div class="title">
+                                                Çevirmenler
+                                            </div>
+                                            <div class="des">
+                                                RamenciNaruto x NaberMüdür
+                                            </div>
+                                        </div>
+                                        <div class="address">
+                                            <div class="title">
+                                                İletişim
+                                            </div>
+                                            <a target="_blank" href="#"><svg xmlns="http://www.w3.org/2000/svg"
+                                                    width="20" height="20" fill="currentColor" class="bi bi-globe"
+                                                    viewBox="0 0 16 16">
+                                                    <path
+                                                        d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z" />
+                                                </svg></a>
+                                            <a target="_blank" href="#"><svg xmlns="http://www.w3.org/2000/svg"
+                                                    width="20" height="20" fill="currentColor" class="bi bi-discord"
+                                                    viewBox="0 0 16 16">
+                                                    <path
+                                                        d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612" />
+                                                </svg></a>
+                                            <a target="_blank" href="#"><svg xmlns="http://www.w3.org/2000/svg"
+                                                    width="20" height="20" fill="currentColor" class="bi bi-instagram"
+                                                    viewBox="0 0 16 16">
+                                                    <path
+                                                        d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+                                                </svg></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bölümler Butonu -->
+                <button class="episodes-toggle-btn" aria-expanded="false"
+                    aria-controls="episodes-panel">Bölümler</button>
+
+                <!-- Bölümler Paneli -->
+                <div class="episodes-panel" id="episodes-panel" aria-hidden="true">
+                    <div class="head">
+                        <h3>Bölümler</h3>
+                        <div class="close">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
+                                class="bi bi-x-lg" viewBox="0 0 16 16">
+                                <path
+                                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="episodes-list">
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/onepiecebanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/sololevelingbanner.png">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a class="active" href="#">
+                            <div class="box">
+                                <img src="webimg/onepiecebanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/sololevelingbanner.png">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/onepiecebanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/sololevelingbanner.png">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                        <a href="#">
+                            <div class="box">
+                                <img src="webimg/aotbanner.jpg">
+                                <div class="text">1.Sezon 1.Bölüm</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <video id="player" preload="metadata" playsinline autoplay controls crossorigin
+                poster="webimg/sololevelingbanner.png">
+                <source src="video/episode720.mp4" size="720" type="video/mp4" />
+                <source src="video/episode360.mp4" size="360" type="video/mp4" />
+            </video>
+        </div>
+    </div>
+
+    <script src="js/plyr.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sabitler (unchanged)
+            const ICONS = {
+                rewind: `<svg xmlns="http://www.w3.org/2000/svg" height="30" width="30" viewBox="0 0 512 512"><path fill="#ffffff" d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"/></svg>`,
+                forward: `<svg xmlns="http://www.w3.org/2000/svg" height="30" width="30" viewBox="0 0 512 512"><path fill="#ffffff" d="M386.3 160L336 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 51.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0s-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3s163.8-62.5 226.3 0L386.3 160z"/></svg>`,
+                prev: `<svg xmlns="http://www.w3.org/2000/svg" height="30" width="30" viewBox="0 0 512 512"><path fill="#ffffff" d="M459.5 440.6c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29l0-320c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4L288 214.3l0 41.7 0 41.7L459.5 440.6zM256 352l0-96 0-128 0-32c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4l-192 160C4.2 237.5 0 246.5 0 256s4.2 18.5 11.5 24.6l192 160c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29l0-64z"/></svg>`,
+                next: `<svg xmlns="http://www.w3.org/2000/svg" height="30" width="30" viewBox="0 0 512 512"><path fill="#ffffff" d="M52.5 440.6c-9.5 7.9-22.8 9.7-34.1 4.4S0 428.4 0 416L0 96C0 83.6 7.2 72.3 18.4 67s24.5-3.6 34.1 4.4L224 214.3l0 41.7 0 41.7L52.5 440.6zM256 352l0-96 0-128 0-32c0-12.4 7.2-23.7 18.4-29s24.5-3.6 34.1 4.4l192 160c7.3 6.1 11.5 15.1 11.5 24.6s-4.2 18.5-11.5 24.6l-192 160c-9.5 7.9-22.8 9.7-34.1 4.4s-18.4-16.6-18.4-29l0-64z"/></svg>`
+            };
+
+            const CONTROLS = [
+                'play-large', 'rewind', 'play', 'fast-forward',
+                'current-time', 'mute', 'volume',
+                'settings', 'progress', 'pip', 'fullscreen'
+            ];
+
+            const I18N = {
+                restart: 'Başa sar',
+                rewind: 'Geri sar',
+                play: 'Oynat',
+                pause: 'Duraklat',
+                fastForward: 'İleri sar',
+                seek: 'Ara',
+                seekLabel: '{currentTime} konumuna git',
+                played: 'Oynatıldı',
+                buffered: 'Önbelleğe alındı',
+                currentTime: 'Geçerli süre',
+                duration: 'Toplam süre',
+                volume: 'Ses düzeyi',
+                mute: 'Sesi kapat',
+                unmute: 'Sesi aç',
+                enableCaptions: 'Altyazıyı etkinleştir',
+                disableCaptions: 'Altyazıyı devre dışı bırak',
+                download: 'İndir',
+                enterFullscreen: 'Tam ekrana geç',
+                exitFullscreen: 'Tam ekrandan çık',
+                frameTitle: 'Video için çerçeve',
+                captions: 'Altyazılar',
+                settings: 'Ayarlar',
+                speed: 'Hız',
+                normal: 'Normal',
+                quality: 'Kalite',
+                loop: 'Tekrarla',
+                start: 'Başla',
+                end: 'Bitir',
+                all: 'Tümü',
+                reset: 'Sıfırla',
+                disabled: 'Devre dışı',
+                enabled: 'Etkin',
+                advertisement: 'Reklam',
+                qualityBadge: { 2160: '4K', 1440: 'HD', 1080: 'HD', 720: 'HD', 576: 'SD', 480: 'SD' }
+            };
+
+            // DOM öğeleri
+            const videoEl = document.getElementById('player');
+            const playerHeader = document.querySelector('.player-header');
+            const episodesPanel = document.getElementById('episodes-panel');
+            const toggleButton = document.querySelector('.episodes-toggle-btn');
+            const closeButton = document.querySelector('.episodes-panel .close');
+            const startBtn = document.getElementById('start-video');
+            const background = document.querySelector('.background');
+
+            // Yardımcı fonksiyonlar
+            const isMobileDevice = () => {
+                const ua = navigator.userAgent || '';
+
+                const isStandardMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+
+                const isModernIpad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+                return isStandardMobile || isModernIpad;
+            };
+            const isAndroid = () => /Android/i.test(navigator.userAgent);
+
+            const enterFullscreenWithOrientation = async () => {
+                try {
+                    // Önce tam ekran moduna geç
+                    await player.fullscreen.enter();
+
+                    // Eğer Android cihaz ise ve yön kilitleme desteklenmiyorsa, fullscreen butonunu gizle
+                    if (isAndroid() && !(screen.orientation?.lock)) {
+                        const fullscreenBtn = document.querySelector('.plyr__control[data-plyr="fullscreen"]');
+                        if (fullscreenBtn) fullscreenBtn.style.display = 'none';
+                    }
+
+                    // Android'de yön kilidi varsa ve destekliyorsa, yatay moda kilitlemeye çalış
+                    if (isAndroid() && screen.orientation?.lock) {
+                        let attempts = 0;
+                        const maxAttempts = 3;
+                        const retryDelay = 500;
+
+                        const tryLockOrientation = async () => {
+                            try {
+                                await screen.orientation.lock('landscape');
+                                console.log('Yön landscape olarak kilitlendi');
+                            } catch (err) {
+                                attempts++;
+                                if (attempts < maxAttempts) {
+                                    console.warn(`Yön kilidi başarısız (deneme ${attempts}/${maxAttempts}):`, err);
+                                    setTimeout(tryLockOrientation, retryDelay);
+                                } else {
+                                    console.error('Yön kilidi başarısız, maksimum deneme sayısına ulaşıldı:', err);
+                                }
+                            }
+                        };
+
+                        await tryLockOrientation();
+                    }
+                } catch (err) {
+                    console.error('Tam ekran veya yön kilidi hatası:', err);
+                }
+            };
+
+            let lastTouch = 0;
+            let controlsTimeout;
+
+            // Çift dokunma engelle
+            videoEl?.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                if (now - lastTouch <= 20) e.preventDefault();
+                lastTouch = now;
+            });
+
+            // Mobil cihazda episodes butonunu gizle
+            if (isMobileDevice() && toggleButton && !(/iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) {
+                toggleButton.style.display = 'none';
+            }
+
+            // Plyr oynatıcı başlatma
+            const player = new Plyr('#player', {
+                controls: CONTROLS,
+                settings: ['captions', 'quality', 'speed', 'loop'],
+                captions: { active: true, language: 'auto', update: true },
+                autoplay: false,
+                fullscreen: {
+                    enabled: true,
+                    fallback: true,
+                    iosNative: true,
+                    container: '#video-container'
+                },
+                i18n: I18N
+            });
+
+            // Plyr hazır olduğunda kontrol başlat
+            player.on('ready', () => {
+                if (!isAndroid()) return;
+
+                const btn = document.querySelector('.plyr__control[data-plyr="fullscreen"]');
+                if (!btn) return;
+
+                // Butonu her zaman görünür yap
+                btn.style.setProperty('display', '', 'important');
+
+                // Android'de özel tam ekran işlevi ata
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    enterFullscreenWithOrientation();
+                });
+
+                // Tam ekran çıkışında yön kilidini kaldır
+                player.on('exitfullscreen', async () => {
+                    try {
+                        if (screen.orientation?.unlock) {
+                            await screen.orientation.unlock();
+                            console.log('Yön kilidi kaldırıldı');
+                        }
+                    } catch (err) {
+                        console.warn('Yön kilidi kaldırma başarısız:', err);
+                    }
+                });
+            });
+
+            // Başlat butonu
+            startBtn?.addEventListener('click', async () => {
+                try {
+                    await player.play();
+                    startBtn.style.display = 'none';
+                    if (background) background.style.display = 'none';
+                    if (isAndroid()) {
+                        await enterFullscreenWithOrientation();
+                    }
+                } catch (err) {
+                    console.error('Video oynatma veya tam ekran hatası:', err);
+                }
+            });
+
+            // Başlık gösterme/gizleme (unchanged)
+            const showHeader = ({ immediate = false } = {}) => {
+                if (!playerHeader) return;
+                playerHeader.classList.remove('hidden');
+                clearTimeout(controlsTimeout);
+                const delay = immediate ? 100 : isMobileDevice() ? 3000 : 2000;
+                controlsTimeout = setTimeout(() => {
+                    if (player.playing) playerHeader.classList.add('hidden');
+                }, delay);
+            };
+
+            // Altyazı font boyutu güncelleme (unchanged)
+            const updateCaptionFontSize = () => {
+                const captions = document.querySelector('.plyr__captions');
+                if (captions) captions.style.fontSize = isMobileDevice() ? '1.3rem' : '2rem';
+            };
+
+            // Plyr hazır olduğunda (unchanged)
+            player.on('ready', () => {
+                const controls = document.querySelector('.plyr__controls');
+                const progress = controls?.querySelector('.plyr__progress');
+                if (controls && progress) {
+                    const topBar = document.createElement('div');
+                    const bottomBar = document.createElement('div');
+                    topBar.classList.add('custom-top-controls');
+                    bottomBar.classList.add('custom-bottom-controls');
+                    topBar.appendChild(progress);
+                    [...controls.children].forEach(child => {
+                        if (!child.classList.contains('plyr__progress')) bottomBar.appendChild(child);
+                    });
+                    controls.innerHTML = '';
+                    controls.appendChild(topBar);
+                    controls.appendChild(bottomBar);
+                }
+
+                const rewindButton = document.querySelector('.plyr__control[data-plyr="rewind"]');
+                const forwardButton = document.querySelector('.plyr__control[data-plyr="fast-forward"]');
+                if (rewindButton) rewindButton.innerHTML = ICONS.rewind;
+                if (forwardButton) forwardButton.innerHTML = ICONS.forward;
+
+                const prevButton = document.createElement('button');
+                prevButton.className = 'plyr__control custom-prev';
+                prevButton.innerHTML = ICONS.prev;
+                prevButton.title = 'Önceki bölüm';
+                prevButton.onclick = () => console.log('Önceki bölüme geç');
+
+                const nextButton = document.createElement('button');
+                nextButton.className = 'plyr__control custom-next';
+                nextButton.innerHTML = ICONS.next;
+                nextButton.title = 'Sonraki bölüm';
+                nextButton.onclick = () => console.log('Sonraki bölüme geç');
+
+                if (rewindButton?.parentNode) rewindButton.parentNode.insertBefore(prevButton, rewindButton);
+                if (forwardButton?.parentNode) forwardButton.parentNode.insertBefore(nextButton, forwardButton.nextSibling);
+
+                const list = document.querySelector('.episodes-list');
+                const activeItem = list?.querySelector('.active');
+                if (activeItem) {
+                    activeItem.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+                }
+
+                showHeader();
+                updateCaptionFontSize();
+            });
+
+            // Olay dinleyicileri (unchanged)
+            ['mousemove', 'touchstart'].forEach(evt => document.addEventListener(evt, showHeader));
+            player.on('play', () => showHeader({ immediate: true }));
+            player.on('pause', () => {
+                if (playerHeader) {
+                    playerHeader.classList.remove('hidden');
+                    clearTimeout(controlsTimeout);
+                }
+            });
+            document.querySelector('.plyr')?.addEventListener('click', showHeader);
+            window.addEventListener('resize', updateCaptionFontSize);
+
+            videoEl?.addEventListener('click', () => {
+                if (typeof player.playing !== 'undefined') player.playing ? player.pause() : player.play();
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (!player) return;
+                switch (event.key.toLowerCase()) {
+                    case ' ':
+                        event.preventDefault();
+                        if (background) background.style.display = 'none';
+                        player.playing ? player.pause() : player.play();
+                        break;
+                    case 'm':
+                        player.muted = !player.muted;
+                        break;
+                    case 'f':
+                        player.fullscreen.toggle();
+                        break;
+                    case 'arrowleft':
+                        player.currentTime = Math.max(player.currentTime - 10, 0);
+                        break;
+                    case 'arrowright':
+                        player.currentTime = Math.min(player.currentTime + 10, player.duration);
+                        break;
+                    case 'arrowup':
+                        player.volume = Math.min(player.volume + 0.05, 1);
+                        break;
+                    case 'arrowdown':
+                        player.volume = Math.max(player.volume - 0.05, 0);
+                        break;
+                    case 'c':
+                        player.toggleCaptions();
+                        break;
+                }
+            });
+
+            document.getElementById('back-button')?.addEventListener('click', () => window.history.back());
+
+            const toggleEpisodesPanel = (open = !episodesPanel?.classList.contains('open')) => {
+                if (!episodesPanel || !toggleButton) return;
+                episodesPanel.classList.toggle('open', open);
+                toggleButton.setAttribute('aria-expanded', String(open));
+                episodesPanel.setAttribute('aria-hidden', String(!open));
+            };
+
+            toggleButton?.addEventListener('click', () => toggleEpisodesPanel());
+            closeButton?.addEventListener('click', () => toggleEpisodesPanel(false));
+            document.addEventListener('click', (event) => {
+                if (!episodesPanel?.classList.contains('open')) return;
+                if (!episodesPanel.contains(event.target) && !toggleButton?.contains(event.target)) {
+                    toggleEpisodesPanel(false);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
